@@ -1,4 +1,4 @@
-# Preston Zhao’s personal site
+# Canyang Zhao’s personal site
 
 A single-page personal index for [prestonzhao.me](https://prestonzhao.me/), built with React, TypeScript and Vite.
 

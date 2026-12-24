@@ -1,7 +1,7 @@
 // Used by the page and by Vite's title, description and favicon.
 export const site = {
-  name: "Preston (Canyang) Zhao",
-  initials: "PZ",
+  name: "Canyang Zhao",
+  initials: "CZ",
   role: "Master’s student at UW–Madison",
   status: "Seeking a Summer 2027 internship",
   intro:

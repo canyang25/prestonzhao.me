@@ -54,7 +54,7 @@ export function App() {
           <a href={site.linkedin}>LinkedIn</a>
           <a
             href={`${import.meta.env.BASE_URL}resume.pdf`}
-            download="Preston-Zhao-Resume.pdf"
+            download="Canyang-Zhao-Resume.pdf"
           >
             Résumé
           </a>
