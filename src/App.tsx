@@ -1,5 +1,6 @@
 import { Moon, Sun } from "lucide-react"
 
+import { Benchmark } from "@/components/benchmark"
 import { EngineeringNotes } from "@/components/engineering-notes"
 import { useTheme } from "@/components/theme-provider"
 import { site } from "@/content"
@@ -31,23 +32,12 @@ export function App() {
           <h1>{site.name}</h1>
           <ThemeToggle />
         </div>
-        <p className="byline">
-          {site.role} · {site.status}
+        <p>{site.intro}</p>
+        <p>
+          I built <a href={site.prepforge}>PrepForge</a> to practice for
+          interviews. A week after I miss a SQL question, I can try it again and
+          compare both answers.
         </p>
-      </header>
-      <main>
-        <div className="introduction">
-          <p>{site.intro}</p>
-          <p>
-            My latest project is{" "}
-            <a href={site.current.url}>{site.current.name}</a>.{" "}
-            {site.current.description}
-          </p>
-        </div>
-        <EngineeringNotes />
-      </main>
-      <footer>
-        <p>{site.previous}</p>
         <nav aria-label="Contact and résumé">
           <a href={`mailto:${site.email}`}>Email</a>
           <a href={site.github}>GitHub</a>
@@ -59,6 +49,28 @@ export function App() {
             Résumé
           </a>
         </nav>
+      </header>
+      <main>
+        <article id="badgerforge" aria-labelledby="feature">
+          <h2 id="feature">
+            The missing <code>program.py</code>
+          </h2>
+          <p>
+            We gave <a href={site.badgerforge}>BadgerForge</a>, our coding
+            agent, 15 minutes to rewrite a COBOL program in Python. It ran 83
+            commands and dug through the compiler’s source to see how it handled
+            stray characters in a number. It never wrote the file.
+          </p>
+          <p>
+            It passed on the next try. We ran all 89 Terminal-Bench tasks three
+            times. Pick a square to compare attempts.
+          </p>
+          <Benchmark />
+        </article>
+        <EngineeringNotes />
+      </main>
+      <footer>
+        {site.status} <a href={`mailto:${site.email}`}>{site.email}</a>
       </footer>
     </div>
   )

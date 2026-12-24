@@ -4,15 +4,15 @@ A single-page personal index for [prestonzhao.me](https://prestonzhao.me/), buil
 
 ## Content
 
-- Edit the introduction, current project, links and engineering notes in [src/content.ts](src/content.ts).
+- Edit the bio and links in [src/content.ts](src/content.ts). The introduction to PrepForge and the featured BadgerForge story live in [src/App.tsx](src/App.tsx).
 - Replace [public/resume.pdf](public/resume.pdf) to update the résumé download.
-- [EngineeringNotes](src/components/engineering-notes.tsx) renders the expandable notes. The note with the ID `badgerforge` includes the interactive results.
+- Add short notes to the list in [EngineeringNotes](src/components/engineering-notes.tsx). Each entry includes a link to the relevant code, experiment or demo.
 
 ## BadgerForge results
 
-[Benchmark](src/components/benchmark.tsx) uses the three [submission CSVs](https://github.com/canyang25/BadgerForge/tree/v1.0-submission/eval/results). It groups tasks by whether they passed in each run. For example, `101` means the task passed in runs 1 and 3. Each position stays fixed as the reader switches views. The page makes no network requests for benchmark data.
+[Benchmark](src/components/benchmark.tsx) reads [local task data](src/benchmark-data.ts) from the three [submission CSVs](https://github.com/canyang25/BadgerForge/tree/v1.0-submission/eval/results). The tasks keep their positions when you switch runs. Hover to inspect a task, click or tap to keep it selected, or use the arrow keys. The combined view shows all three outcomes. Individual runs show the command count.
 
-To update the results, join the three `tool1x-*.csv` files by `task`, group by the ordered `reward` values and update the task counts. Check that each file contains the same set of unique tasks.
+To refresh the data, join `tool1x-1.csv`, `tool1x-2.csv` and `tool1x-3.csv` by `task`. Check that each file has the same unique tasks, then copy each task’s `outcome` and `commands` in run order. Group by pass pattern, then sort by name within each group. The current files have 89 tasks, with 46 passing every run, 24 passing some runs and 19 passing none. The selected example is `cobol-modernization`.
 
 ## Local preview
 
