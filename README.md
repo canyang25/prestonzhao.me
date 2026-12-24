@@ -1,59 +1,30 @@
-# Preston Zhao's personal site
+# Canyang Zhao’s personal site
 
-The source for Preston (Canyang) Zhao's one-page personal website: intro, about, contact, experience, featured projects, and education. It's built with React, TypeScript, Tailwind CSS, and shadcn/ui, and set up to publish on **GitHub Pages** at `https://canyang25.github.io`.
+A single-page personal index for [prestonzhao.me](https://prestonzhao.me/), built with React, TypeScript and Vite.
 
-## Edit the content
+## Content
 
-Everything the page says lives in [`src/content.ts`](src/content.ts): name, intro, links, projects, experience, and education. Edit that file and the page, browser tab title, and favicon all update.
+- Edit the bio and links in [src/content.ts](src/content.ts). The introduction to PrepForge and the featured BadgerForge story live in [src/App.tsx](src/App.tsx).
+- Replace [public/resume.pdf](public/resume.pdf) to update the résumé download.
+- Add short notes to the list in [EngineeringNotes](src/components/engineering-notes.tsx). Each entry includes a link to the relevant code, experiment or demo.
 
-- `githubUsername` drives the avatar and the GitHub link under Contact.
-- Each project links to its repository from the project title.
-- Set `status` to `null` to hide the line under the intro.
-- The contact section links to `public/resume.pdf`. Replace that file to update the download.
-- `image`, `logo`, and `mark` point at files in `public/` (for example `public/images/mapreduce.png`). Project pictures sit to the right of the write-up. Company logos and the school mark sit beside the entry.
+## BadgerForge results
 
-## Run it locally
+[Benchmark](src/components/benchmark.tsx) reads [local task data](src/benchmark-data.ts) from the three [submission CSVs](https://github.com/canyang25/BadgerForge/tree/v1.0-submission/eval/results). The tasks keep their positions when you switch runs. Hover to inspect a task, click or tap to keep it selected, or use the arrow keys. The combined view shows all three outcomes. Individual runs show the command count.
 
-Requires Node.js 20.19+ or 22.12+.
+To refresh the data, join `tool1x-1.csv`, `tool1x-2.csv` and `tool1x-3.csv` by `task`. Check that each file has the same unique tasks, then copy each task’s `outcome` and `commands` in run order. Group by pass pattern, then sort by name within each group. The current files have 89 tasks, with 46 passing every run, 24 passing some runs and 19 passing none. The selected example is `cobol-modernization`.
 
-```bash
-npm install
+## Local preview
+
+Use Node.js 20.19+ or 22.12+.
+
+```sh
+npm ci
 npm run dev
 ```
 
-Then open http://127.0.0.1:5391.
+Open [the development server](http://127.0.0.1:5391/). Use `npm run build` to type-check and build, then `npm run preview` to inspect the production build.
 
-| Command           | What it does                               |
-| ----------------- | ------------------------------------------ |
-| `npm run dev`     | Start the dev server with hot reload       |
-| `npm run build`   | Type-check and build the site into `dist/` |
-| `npm run preview` | Serve the built site at port 5392          |
-| `npm run lint`    | Run ESLint                                 |
-| `npm run format`  | Format the code with Prettier              |
+## Deployment
 
-## Publish on GitHub Pages
-
-You don't need a special `gh-pages` branch. The included workflow (`.github/workflows/deploy.yml`) builds the site and publishes it every time you push to `main`.
-
-1. Create a **public** repository on GitHub named exactly `canyang25.github.io`.
-2. Push this project to that repository's `main` branch.
-3. In the repository, open **Settings → Pages**, and under **Build and deployment → Source**, choose **GitHub Actions**.
-4. Push a commit (or re-run the workflow from the **Actions** tab). After a minute or so, the site is live at `https://canyang25.github.io`.
-
-Existing project sites keep their addresses: AutoSRE's site stays at `https://canyang25.github.io/AutoSRE/`.
-
-Using a different repository name also works: the site is then published at `https://canyang25.github.io/<repository-name>/`, and the workflow adjusts paths automatically.
-
-GitHub Pages on a free account requires the repository to be public.
-
-## Project structure
-
-```
-src/
-  content.ts          All of the site's text and links
-  App.tsx             Page layout (section order)
-  components/         Header, hero, sections, and footer
-  components/ui/      shadcn/ui primitives
-.github/workflows/
-  deploy.yml          Builds and deploys to GitHub Pages
-```
+[GitHub Actions](.github/workflows/deploy.yml) publishes pushes to `main` on GitHub Pages. Pushing a review branch leaves the live site unchanged.
