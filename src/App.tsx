@@ -33,10 +33,12 @@ export function App() {
           <ThemeToggle />
         </div>
         <p>{site.intro}</p>
+        <p>{site.studies}</p>
+        <p>{site.experience}</p>
         <p>
-          I built <a href={site.prepforge}>PrepForge</a> to practice for
-          interviews. A week after I miss a SQL question, I can try it again and
-          compare both answers.
+          Lately I’ve been experimenting with coding agents, contributing to{" "}
+          <a href={site.lancedb}>LanceDB</a>, and building{" "}
+          <a href={site.prepforge}>PrepForge</a> for my own interviews.
         </p>
         <nav aria-label="Contact and résumé">
           <a href={`mailto:${site.email}`}>Email</a>
