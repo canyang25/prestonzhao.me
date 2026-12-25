@@ -33,12 +33,10 @@ export function App() {
           <ThemeToggle />
         </div>
         <p>{site.intro}</p>
-        <p>{site.studies}</p>
-        <p>{site.experience}</p>
         <p>
-          Lately I’ve been experimenting with coding agents, contributing to{" "}
-          <a href={site.lancedb}>LanceDB</a>, and building{" "}
-          <a href={site.prepforge}>PrepForge</a> for my own interviews.
+          I helped build a <a href="#badgerforge">coding agent</a> and a{" "}
+          <a href="#mapreduce">MapReduce runtime</a>. I’ve also interned at{" "}
+          <a href="#internships">Bio-Techne and AI Rudder</a>.
         </p>
         <nav aria-label="Contact and résumé">
           <a href={`mailto:${site.email}`}>Email</a>
@@ -54,21 +52,55 @@ export function App() {
       </header>
       <main>
         <article id="badgerforge" aria-labelledby="feature">
-          <h2 id="feature">
-            The missing <code>program.py</code>
-          </h2>
+          <h2 id="feature">Which tasks could our coding agent solve every time?</h2>
           <p>
-            We gave <a href={site.badgerforge}>BadgerForge</a>, our coding
-            agent, 15 minutes to rewrite a COBOL program in Python. It ran 83
-            commands and dug through the compiler’s source to see how it handled
-            stray characters in a number. It never wrote the file.
+            I fixed how our first <a href={site.badgerforge}>coding agent</a>{" "}
+            parsed shell commands, ported it to LangGraph, and built tools to
+            compare runs. Our final agent solved 58, 61 and 57 of the 89 tasks
+            on Terminal-Bench 2.1. It passed 46 tasks all three times.
           </p>
           <p>
-            It passed on the next try. We ran all 89 Terminal-Bench tasks three
-            times. Pick a square to compare attempts.
+            On one task, the agent had 15 minutes to translate COBOL into Python.
+            It ran 83 commands, dug through the compiler’s source code, and ran
+            out of time before it wrote <code>program.py</code>. It passed on
+            the second try and timed out again on the third.
           </p>
           <Benchmark />
         </article>
+        <article id="mapreduce" aria-labelledby="restarts">
+          <h2 id="restarts">Why I run word count twice</h2>
+          <p>
+            I worked on failure recovery in our{" "}
+            <a href={site.mapreduce}>Python MapReduce runtime</a>. My{" "}
+            <a href={`${site.mapreduce}/blob/main/test_health_check.sh#L230-L270`}>
+              restart test
+            </a>{" "}
+            runs word count, restarts a worker, then runs word count again.
+            The first job would pass and the second would fail.
+          </p>
+          <p>
+            The worker came back with the same name, so the coordinator kept
+            sending work over a dead gRPC connection. I changed the{" "}
+            <a href={`${site.mapreduce}/blob/main/master.py#L61-L76`}>
+              registration code
+            </a>{" "}
+            to close the old connection when the worker returned.
+          </p>
+        </article>
+        <section aria-labelledby="internships">
+          <h2 id="internships">Internships</h2>
+          <p>
+            At <strong>Bio-Techne</strong>, I built a web app that 50+ scientists
+            used to analyze research data. The Celery service I wrote cut the
+            median wait for a job to start from 12 minutes to 4.
+          </p>
+          <p>
+            At <strong>AI Rudder</strong>, I used LoRA to fine-tune Llama 3.1 8B
+            for customer service. On the same set of conversations, the model
+            made the right tool call 61% of the time out of the box, 68% with
+            better prompts, and 80% after fine-tuning.
+          </p>
+        </section>
         <EngineeringNotes />
       </main>
       <footer>
