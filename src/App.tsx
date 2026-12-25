@@ -91,53 +91,85 @@ export function App() {
           <Entry
             id="badgerforge"
             title="BadgerForge"
-            description="Testing our coding agent on 89 tasks"
+            description="A coding agent that works in a terminal"
           >
             <p id="feature">
-              I fixed how our <a href={site.badgerforge}>coding agent</a> parsed
-              shell commands, ported it to LangGraph, and built tools to compare
-              runs. On Terminal-Bench 2.1, it solved 58 tasks on the first run,
-              61 on the second and 57 on the third. It solved 46 every time.
+              My team built <a href={site.badgerforge}>BadgerForge</a> for a
+              coding competition. Give it a task in plain English and it uses a
+              terminal to read files, edit code and test its work.
+            </p>
+            <p>
+              I fixed how our first agent read shell commands and ported it to
+              LangGraph. I tested both versions on the same ten tasks and built
+              tools to compare runs task by task.
+            </p>
+            <p>
+              Our final agent solved 58 of 89 tasks on its first run of
+              Terminal-Bench 2.1 and 57 on its third. That one-point difference
+              hid 21 changes. The agent failed 11 tasks it had solved before and
+              solved 10 it had missed.
             </p>
             <Benchmark />
             <p>
-              The agent had 15 minutes to translate a COBOL program into Python.
-              It ran 83 commands and read the compiler’s source, but never wrote{" "}
-              <code>program.py</code>. It passed on the second try and timed out
-              again on the third.
+              One task gave the agent 15 minutes to translate a COBOL program
+              into Python. It ran 83 commands and read the compiler’s source,
+              but never wrote the Python file. It passed on the second try and
+              timed out again on the third.
             </p>
             <EngineeringNotes project="BadgerForge" />
           </Entry>
           <Entry
             id="mapreduce"
             title="MapReduce"
-            description="Why I run word count twice"
+            description="Splitting one job across many workers"
           >
-            <p id="restarts">
-              I wrote a{" "}
-              <a
-                href={`${site.mapreduce}/blob/main/test_health_check.sh#L230-L270`}
-              >
-                test
-              </a>{" "}
-              for our <a href={site.mapreduce}>Python MapReduce runtime</a> that
-              runs word count, restarts a worker, then runs word count again.
-              Only the second job failed.
+            <p>
+              My team built a{" "}
+              <a href={site.mapreduce}>Python implementation of MapReduce</a>.
+              Say you want to count every word in a large set of files. Each
+              worker counts words in its own slice of the data. A second pass
+              combines those counts into one total per word.
             </p>
             <p>
-              The worker came back with the same name, so the coordinator kept
-              sending work over a dead gRPC connection. I changed the{" "}
-              <a href={`${site.mapreduce}/blob/main/master.py#L61-L76`}>
-                registration code
-              </a>{" "}
-              to close the old connection when the worker returned.
+              I wanted the job to survive a worker crash. I added a heartbeat so
+              each worker checks in every five seconds. After 15 seconds of
+              silence, the coordinator puts that worker’s unfinished tasks back
+              in the queue for the others to pick up.
             </p>
+            <div id="restarts" className="note">
+              <h3>Why I run word count twice</h3>
+              <p>
+                A worker could restart, check in and still fail its next job. It
+                came back with the same name, so the coordinator kept sending
+                work over a dead gRPC connection.
+              </p>
+              <p>
+                I changed the{" "}
+                <a href={`${site.mapreduce}/blob/main/master.py#L61-L76`}>
+                  registration code
+                </a>{" "}
+                to close that connection so the next job gets a fresh one. My{" "}
+                <a
+                  href={`${site.mapreduce}/blob/main/test_health_check.sh#L230-L270`}
+                >
+                  regression test
+                </a>{" "}
+                runs word count, restarts a worker, then runs word count again.
+                The first run alone would have missed the bug.
+              </p>
+            </div>
           </Entry>
           <Entry
             id="lancedb"
             title="LanceDB"
-            description="My fixes to the Python and Java clients"
+            description="Fixes to an open-source vector database"
           >
+            <p>
+              <a href={site.lancedb}>LanceDB</a> lets you search by similarity.
+              For example, you can start with one image and find others like it.
+              The team merged my fixes to how the Java client retries writes and
+              how the Python client passes data to PyTorch.
+            </p>
             <EngineeringNotes project="LanceDB" />
           </Entry>
         </section>
@@ -147,24 +179,46 @@ export function App() {
           <Entry
             id="bio-techne"
             title="Bio-Techne"
-            description="An analysis tool for 50+ scientists"
+            description="Research software for 50+ scientists"
           >
             <p>
-              I built a web app for analyzing research data. My Celery service
-              cut the median wait for a job to start from 12 minutes to 4
-              minutes.
+              I built a web app and Python API to replace a commercial analysis
+              tool at Bio-Techne. More than 50 scientists used it to filter
+              research candidates and decide which ones to test next.
+            </p>
+            <p>
+              Scientists were waiting a median of 12 minutes just for an
+              analysis to start. I built a background service with Celery that
+              tracked each job, retried failures and kept workloads separate.
+              The median wait fell to 4 minutes.
+            </p>
+            <p>
+              I also trained an XGBoost model to rank the shortlist using past
+              results and feedback from scientists. On experiments the model
+              hadn’t seen, its top pick succeeded 70% of the time, up from a 50%
+              baseline.
             </p>
           </Entry>
           <Entry
             id="ai-rudder"
             title="AI Rudder"
-            description="Teaching Llama to choose the right tool"
+            description="A language model for customer support"
           >
             <p>
-              I fine-tuned Llama 3.1 8B with LoRA for customer support. On the
-              same set of conversations, it chose the right tool 61% of the time
-              out of the box, 68% with better prompts, and 80% after
-              fine-tuning.
+              At AI Rudder, I trained a customer support model to decide when to
+              call a tool, which one to use and what information to send. Take
+              order tracking, for example. “How do I track an order?” might only
+              need instructions. “Where’s my order?” calls for a lookup.
+            </p>
+            <p>
+              I generated pairs of conversations where a small change in wording
+              changed the right action. I checked the training data for invalid
+              arguments and duplicates, then fine-tuned Llama 3.1 8B with LoRA.
+            </p>
+            <p>
+              I tested each version on the same conversations, all held out of
+              training. The base model got 61% of tool calls right. Better
+              prompts brought that to 68%. Fine-tuning took it to 80%.
             </p>
           </Entry>
         </section>
