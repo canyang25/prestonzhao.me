@@ -7,9 +7,9 @@ const notes = {
       title: "Three backticks inside a shell command",
       body: (
         <>
-          When the agent wrote Markdown, our parser mistook the first code fence
-          for the end of the command. After the fix, I replayed 55 old replies
-          to check that they still produced the same commands.
+          Our parser cut a command short when it saw three backticks inside the
+          Markdown the agent was writing. I fixed it and replayed 55 saved
+          replies to check that the commands we already handled stayed intact.
         </>
       ),
       link: "Parser fix",
@@ -20,9 +20,9 @@ const notes = {
       title: "We tried reminding the agent about the clock",
       body: (
         <>
-          Wrong answers went from 21 in 155 trials to 32 in the next 155. We
-          added a time reminder and a final check together, so I can’t tell how
-          much the reminder mattered on its own.
+          We added a time reminder and a final check before submission. Wrong
+          answers went from 21 to 32 across 155 trials per version. Since we
+          changed both at once, we couldn’t isolate the effect of the reminder.
         </>
       ),
       link: "Experiment results",
@@ -35,13 +35,14 @@ const notes = {
       title: "A retry that could insert the same row twice",
       body: (
         <>
-          An error can say “HTTP 429” after the server has already added a row.
-          I let the Java client retry reads on that message. For writes, I only
-          retry when LanceDB returns its own throttling code, <code>21</code>.
+          A server can save a row and still send back an error that mentions
+          HTTP 429. Retrying the write could insert a duplicate. I changed the
+          Java client so it can retry reads on that message. It retries writes
+          only when LanceDB explicitly reports throttling.
         </>
       ),
       link: "Pull request #5164",
-      url: "https://github.com/lancedb/lancedb/pull/5164",
+      url: `${site.lancedb}/pull/5164`,
     },
     {
       id: "permutation",
@@ -52,13 +53,15 @@ const notes = {
       ),
       body: (
         <>
-          The Python docs said <code>perm[0]</code> gave you the first row. It
-          gave you a list with one row in it. I changed the default to return
-          the row so PyTorch could use it directly.
+          When PyTorch asked for one example, the Python client returned a list
+          containing that example. After skipping rows 0 through 2,{" "}
+          <code>perm[0]</code> could still return row 0. I fixed both cases.
+          PyTorch now gets row 3 directly, just as it would by iterating through
+          the data.
         </>
       ),
       link: "Pull request #5165",
-      url: "https://github.com/lancedb/lancedb/pull/5165",
+      url: `${site.lancedb}/pull/5165`,
     },
   ],
 }
