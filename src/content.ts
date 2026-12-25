@@ -3,8 +3,7 @@ export const site = {
   name: "Canyang Zhao",
   initials: "CZ",
   role: "Master’s student at UW–Madison",
-  intro:
-    "I’m a master’s student in biomedical data science at UW–Madison, where I also teach R.",
+  intro: "I’m a master’s student in biomedical data science at UW–Madison.",
   status: "I’m looking for a summer 2027 internship.",
   badgerforge:
     "https://github.com/canyang25/BadgerForge/blob/v1.0-submission/docs/writeup.md",

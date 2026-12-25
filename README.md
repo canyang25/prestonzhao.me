@@ -4,9 +4,9 @@ A single-page personal index for [prestonzhao.me](https://prestonzhao.me/), buil
 
 ## Content
 
-- Edit the bio and links in [src/content.ts](src/content.ts). The coding agent, MapReduce and internship sections live in [src/App.tsx](src/App.tsx).
+- Edit the bio and links in [src/content.ts](src/content.ts). The expandable project and internship entries live in [src/App.tsx](src/App.tsx).
 - Replace [public/resume.pdf](public/resume.pdf) to update the résumé download.
-- Add short notes to the list in [EngineeringNotes](src/components/engineering-notes.tsx). Each entry includes a link to the relevant code, experiment or demo.
+- Add notes under the relevant project in [EngineeringNotes](src/components/engineering-notes.tsx). Links such as `#badgerforge` and `#permutation` open the containing entry.
 
 ## BadgerForge results
 
